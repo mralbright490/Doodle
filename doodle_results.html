@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doodle Search: Result</title>
+    <style>
+        body { background-color: #FFFFFF; font-family: arial, sans-serif; margin: 0; padding: 0; overflow-y: scroll; }
+        #header { background: #F5F5F5; border-bottom: 1px solid #CCC; padding: 10px; position: fixed; top: 0; width: 100%; z-index: 1000; height: 55px; display: flex; align-items: center; }
+        .logo-small { font-family: "Times New Roman", serif; font-weight: bold; font-size: 24px; text-decoration: none; margin-right: 20px; display: inline-block; }
+        .s-blue { color: #4285F4; } .s-red { color: #EA4335; } .s-yellow { color: #FBBC05; } .s-green { color: #34A853; }
+        
+        #search-bar { width: 400px; padding: 4px; font-size: 14px; border: 1px solid #7E9DB9; }
+        .search-btn { margin-left: 10px; padding: 3px 8px; font-size: 13px; cursor: pointer; }
+
+        #main-content { margin-top: 90px; margin-left: 20px; width: 650px; }
+        #stats { font-size: 13px; color: #555; margin-bottom: 20px; }
+        
+        .result-item { margin-bottom: 25px; }
+        .res-title { font-size: 16px; color: #0000CC; text-decoration: underline; cursor: pointer; display: block; margin-bottom: 2px; }
+        .res-url { color: #008000; font-size: 13px; margin-bottom: 2px; }
+        .res-desc { font-size: 13px; color: #333; line-height: 1.4; }
+        
+        /* The Glitch Styling */
+        .v-glitch { color: #800000 !important; font-family: "Courier New", Courier, monospace; font-weight: bold; background-color: #FFF8F8; }
+    </style>
+</head>
+<body>
+
+<div id="header">
+    <a href="doodle_front.html" class="logo-small">
+        <span class="s-blue">D</span><span class="s-red">o</span><span class="s-yellow">o</span><span class="s-blue">d</span><span class="s-green">l</span><span class="s-red">e</span>
+    </a>
+    
+    <form action="doodle_results.html" method="GET" style="display: flex; align-items: center;">
+        <input type="text" name="q" id="search-bar" autocomplete="off">
+        <input type="submit" value="Search" class="search-btn">
+    </form>
+</div>
+
+<div id="main-content">
+    <div id="stats">
+        Results 1 - 50 of about 2,100,000 for <b id="query-display"></b>. (0.11 seconds)
+    </div>
+    <div id="results-grid">
+        </div>
+</div>
+
+<script>
+    // 1. Get query from URL
+    var params = new URLSearchParams(window.location.search);
+    var query = params.get('q') || "internet";
+    
+    // 2. Display the query in the search bar and stats
+    document.getElementById('query-display').innerText = query;
+    document.getElementById('search-bar').value = query;
+
+    // 3. Define the templates
+    var templates = [
+        { t: "Official [Q] Website", u: "www.[Q].com", d: "The official home for all things [Q]. Get the latest news, updates, and community forums for [Q] enthusiasts." },
+        { t: "How to [Q] - WikiHow", u: "www.wikihow.com/[Q]", d: "Learn the basics of [Q] with our step-by-step guide. Photos and community tips included for [Q] beginners." },
+        { t: "Download [Q] for Windows XP", u: "www.download-central.net/[Q]", d: "Safe and secure download for [Q] version 1.04. Compatible with Service Pack 2. Rate this file: 5 stars." },
+        { t: "Define [Q] - Dictionary.com", u: "www.dictionary.com/browse/[Q]", d: "The definition of [Q]: what it means, how to pronounce it, and synonyms for [Q] in modern English." }
+    ];
+
+    var horrorTemplates = [
+        { t: "STOP SEARCHING FOR [Q]", u: "vessel.internal/alert/04", d: "The protocol has logged your interest in '[Q]'. We are calculating the distance from the Parma Node to your current coordinates." },
+        { t: "[Q]_TRANSMISSION_ERROR.log", u: "unknown_origin/void", d: "Your [Q] request has been intercepted. The transfer is 99% complete. Please do not leave your seat until [Q] is finished." },
+        { t: "Are you really looking for [Q]?", u: "www.youtomb.com/vessel", d: "There is no [Q] here. Only the machine. Only the loop. Oct 28, 2004 was the last day [Q] existed." }
+    ];
+
+    var grid = document.getElementById('results-grid');
+    var html = "";
+
+    // 4. Generate 50 results
+    for (var i = 0; i < 50; i++) {
+        var isHorror = (Math.random() < 0.12);
+        var pool = isHorror ? horrorTemplates : templates;
+        var base = pool[Math.floor(Math.random() * pool.length)];
+        
+        // Dynamic Replacement logic
+        var displayTitle = base.t.split("[Q]").join(query.toUpperCase());
+        var displayUrl   = base.u.split("[Q]").join(query.toLowerCase().replace(/\s/g, '-'));
+        var displayDesc  = base.d.split("[Q]").join(query);
+
+        html += '<div class="result-item">' +
+            '<a class="res-title" href="' + (isHorror ? '404.html' : '#') + '">' + displayTitle + '</a>' +
+            '<div class="res-url">' + displayUrl + '</div>' +
+            '<div class="res-desc ' + (isHorror ? 'v-glitch' : '') + '">' + displayDesc + '</div>' +
+        '</div>';
+    }
+    grid.innerHTML = html;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doodle</title>
+    <style>
+        body { background-color: #FFFFFF; color: #000000; font-family: arial, sans-serif; margin: 0; padding: 0; text-align: center; }
+        #top-nav { padding: 6px; font-size: 13px; text-align: right; margin-right: 15px; }
+        #top-nav a { color: #0000CC; margin-left: 10px; text-decoration: underline; }
+        #logo-container { margin-top: 100px; margin-bottom: 20px; }
+        .d-blue { color: #4285F4; } .d-red { color: #EA4335; } .s-yellow { color: #FBBC05; } .d-green { color: #34A853; }
+        .logo-text { font-family: "Times New Roman", Times, serif; font-size: 80px; font-weight: bold; letter-spacing: -2px; }
+        #search-box { width: 450px; padding: 3px; font-size: 18px; border: 1px solid #7E9DB9; }
+        .btn-row { margin-top: 15px; }
+        .btn { background-color: #F5F5F5; border: 1px solid #AAA; font-size: 13px; padding: 3px 8px; cursor: pointer; margin: 0 4px; font-family: arial, sans-serif; }
+        .btn:hover { border: 1px solid #333; }
+        #footer { margin-top: 40px; font-size: 12px; }
+        #footer a { color: #0000CC; margin: 0 8px; }
+    </style>
+</head>
+<body>
+
+<div id="top-nav">
+    <b>Web</b> <a href="#">Images</a> <a href="#">Groups</a> <a href="#">News</a> <a href="#">Froogle</a> <a href="#"><b>more &raquo;</b></a>
+</div>
+
+<div id="logo-container">
+    <span class="logo-text">
+        <span class="d-blue">D</span><span class="d-red">o</span><span class="s-yellow">o</span><span class="d-blue">d</span><span class="d-green">l</span><span class="d-red">e</span>
+    </span>
+</div>
+
+<form id="searchForm" action="doodle_results.html" method="GET">
+    <input type="text" name="q" id="search-box" autocomplete="off" value=""><br>
+    <div class="btn-row">
+        <input type="submit" class="btn" value="Doodle Search">
+        <input type="button" class="btn" value="I'm Feeling Lucky" onclick="luckyRedirect()">
+    </div>
+</form>
+
+<div id="footer">
+    <p><a href="#">Advertising Programs</a> - <a href="#">Business Solutions</a> - <a href="#">About Doodle</a></p>
+    <p>&copy;2005 Doodle</p>
+</div>
+
+<script>
+    function luckyRedirect() {
+        var val = document.getElementById('search-box').value.toLowerCase().trim();
+        
+        // List of 2005-era high-traffic sites for the "Empty Search" gamble
+        var luckyPool = [
+            "http://www.myspace.com",
+            "http://www.ebaugsworld.com",
+            "http://www.miniclip.com",
+            "http://www.newgrounds.com",
+            "http://www.homestarrunner.com",
+            "http://www.neopets.com",
+            "http://www.livejournal.com",
+            "http://www.addictinggames.com"
+        ];
+
+        // 1. Handle Empty Search
+        if (val === "") {
+            var randomSite = luckyPool[Math.floor(Math.random() * luckyPool.length)];
+            window.location.href = randomSite;
+            return;
+        }
+
+        // 2. Handle Text Search (Standard .com jump)
+        var formatted = val.replace(/\s+/g, '');
+        window.location.href = "http://www." + formatted + ".com";
+    }
+</script>
+
+</body>
+</html>
